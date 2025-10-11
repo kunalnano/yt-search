@@ -200,6 +200,16 @@ MIT License - see [LICENSE](LICENSE) file for details
 - [ ] Custom RSS feed generation
 - [ ] Terminal GUI with mouse support
 
+## macOS Application
+
+To build the standalone macOS application, run the following command on a macOS machine:
+
+```bash
+python3 setup.py py2app
+```
+
+This will create a `yt-search.app` file in the `dist` directory.
+
 ## 💬 Support
 
 - **Issues**: [GitHub Issues](https://github.com/kunalnano/yt-search/issues)

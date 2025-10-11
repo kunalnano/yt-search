@@ -39,4 +39,11 @@ setup(
         "Bug Reports": "https://github.com/kunalnano/yt-search/issues",
         "Source": "https://github.com/kunalnano/yt-search",
     },
+    app=['yt_search/yt_search_gui.py'],
+    data_files=[],
+    options={'py2app': {
+        'argv_emulation': True,
+        'packages': ['yt_search'],
+    }},
+    setup_requires=['py2app'],
 )
