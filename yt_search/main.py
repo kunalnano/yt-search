@@ -27,7 +27,13 @@ def main():
     # Join query parts
     query = ' '.join(args.query) if args.query else None
     
-    if query and not args.interactive:
+    if not args.query and not args.interactive:
+        try:
+            from .yt_search_gui import main as gui_main
+            gui_main()
+        except ImportError:
+            interactive_mode()
+    elif query and not args.interactive:
         # Direct search mode
         searcher = YouTubeSearcher()
         display = Display()
