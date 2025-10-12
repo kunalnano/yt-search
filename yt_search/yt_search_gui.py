@@ -1,12 +1,14 @@
 import tkinter as tk
 from tkinter import ttk
-from yt_search.search import YouTubeSearcher
+from .search import YouTubeSearcher
+import webbrowser
 
 class YouTubeSearchGUI:
     def __init__(self, root):
         self.root = root
         self.root.title("YT-Search")
         self.searcher = YouTubeSearcher()
+        self.current_results = []
 
         self.create_widgets()
 
@@ -28,12 +30,25 @@ class YouTubeSearchGUI:
         results_frame = ttk.Frame(self.root, padding="10")
         results_frame.grid(row=1, column=0, sticky="nsew")
 
-        self.results_listbox = tk.Listbox(results_frame, height=20)
-        self.results_listbox.grid(row=0, column=0, sticky="nsew")
+        columns = ("#", "Title", "Channel", "Views", "Age", "Duration")
+        self.tree = ttk.Treeview(results_frame, columns=columns, show="headings")
+        self.tree.grid(row=0, column=0, sticky="nsew")
 
-        scrollbar = ttk.Scrollbar(results_frame, orient="vertical", command=self.results_listbox.yview)
+        for col in columns:
+            self.tree.heading(col, text=col)
+            self.tree.column(col, width=100)
+
+        self.tree.column("#", width=30, anchor='center')
+        self.tree.column("Title", width=400)
+        self.tree.column("Channel", width=150)
+        self.tree.column("Views", width=100, anchor='center')
+        self.tree.column("Age", width=100, anchor='center')
+        self.tree.column("Duration", width=100, anchor='center')
+
+
+        scrollbar = ttk.Scrollbar(results_frame, orient="vertical", command=self.tree.yview)
         scrollbar.grid(row=0, column=1, sticky="ns")
-        self.results_listbox.config(yscrollcommand=scrollbar.set)
+        self.tree.config(yscrollcommand=scrollbar.set)
 
         results_frame.columnconfigure(0, weight=1)
         results_frame.rowconfigure(0, weight=1)
@@ -41,30 +56,50 @@ class YouTubeSearchGUI:
         self.root.columnconfigure(0, weight=1)
         self.root.rowconfigure(1, weight=1)
 
-        self.results_listbox.bind("<Double-1>", self.open_selected_video)
-        self.current_results = []
+        instruction_label = ttk.Label(self.root, text="Double-click a video to open it.", padding="10")
+        instruction_label.grid(row=2, column=0, sticky="w")
+
+        self.tree.bind("<Double-1>", self.open_selected_video)
 
     def perform_search(self, event=None):
         query = self.search_entry.get()
         if not query:
             return
 
-        self.results_listbox.delete(0, tk.END)
+        for i in self.tree.get_children():
+            self.tree.delete(i)
+
         self.current_results = self.searcher.search(query)
 
-        for i, result in enumerate(self.current_results):
-            self.results_listbox.insert(tk.END, f"{i+1}. {result['title']}")
+        for i, result in enumerate(self.current_results, 1):
+            channel = result.get('channel', 'N/A')
+            if result.get('channel_verified'):
+                channel += ' ✓'
+
+            self.tree.insert("", "end", values=(
+                i,
+                result.get('title', 'N/A'),
+                channel,
+                result.get('views_text', 'N/A'),
+                result.get('age', 'N/A'),
+                result.get('duration', 'N/A')
+            ))
 
     def open_selected_video(self, event=None):
-        selected_indices = self.results_listbox.curselection()
-        if not selected_indices:
+        selected_item = self.tree.selection()
+        if not selected_item:
             return
 
-        selected_index = selected_indices[0]
-        video_url = self.current_results[selected_index]['url']
+        item_values = self.tree.item(selected_item, 'values')
+        if not item_values:
+            return
 
-        import webbrowser
-        webbrowser.open(video_url)
+        # The first value is the index (as a string)
+        selected_index = int(item_values[0]) - 1
+
+        if 0 <= selected_index < len(self.current_results):
+            video_url = self.current_results[selected_index]['url']
+            webbrowser.open(video_url)
 
 def main():
     root = tk.Tk()

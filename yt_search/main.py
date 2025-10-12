@@ -20,6 +20,7 @@ def main():
     parser.add_argument('-s', '--sort', choices=['views', 'date', 'relevance'], default='views', 
                        help='Sort order (default: views)')
     parser.add_argument('-i', '--interactive', action='store_true', help='Force interactive mode')
+    parser.add_argument('--gui', action='store_true', help='Launch the GUI application')
     parser.add_argument('-v', '--version', action='version', version='%(prog)s 1.0.0')
     
     args = parser.parse_args()
@@ -27,12 +28,13 @@ def main():
     # Join query parts
     query = ' '.join(args.query) if args.query else None
     
-    if not args.query and not args.interactive:
+    if args.gui:
         try:
             from .yt_search_gui import main as gui_main
             gui_main()
         except ImportError:
-            interactive_mode()
+            print(f"{C.R}GUI could not be launched. Is tkinter installed?{C.X}")
+            sys.exit(1)
     elif query and not args.interactive:
         # Direct search mode
         searcher = YouTubeSearcher()
