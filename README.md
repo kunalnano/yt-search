@@ -40,9 +40,10 @@ pip install .
 To launch the graphical interface, run the following command in your terminal:
 
 ```bash
-yt-search
+yt-search --gui
 ```
-If you have installed the application manually, you can also run the `yt_search_gui.py` script directly.
+
+Once the GUI is open, you can search for videos and then click the "Create Playlist from Results" button to create a playlist from all the videos in the search results.
 
 ### Command-Line Mode
 
@@ -64,6 +65,7 @@ yt-search "react hooks" --max 10 --sort views
 | `open <number>` | `o` | Open video in browser |
 | `url <number>` | `u` | Copy video URL |
 | `info <number>` | `i` | Show video details |
+| `playlist <numbers>` | `p` | Create a playlist from the specified videos (e.g., 1,3,5-8) |
 | `help` | `h` | Show help |
 | `quit` | `q` | Exit |
 
