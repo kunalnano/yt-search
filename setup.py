@@ -1,17 +1,36 @@
+import sys
 from setuptools import setup, find_packages
+
+def get_py2app_options():
+    """Get py2app options if on macOS."""
+    if sys.platform == 'darwin':
+        return {
+            'py2app': {
+                'app': ['ym_search/ym_search_gui.py'],
+                'argv_emulation': True,
+                'packages': ['ym_search'],
+            }
+        }
+    return {}
+
+def get_setup_requires():
+    """Get setup_requires if on macOS."""
+    if sys.platform == 'darwin':
+        return ['py2app']
+    return []
 
 with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
 setup(
-    name="yt-search-terminal",
+    name="ym-search-terminal",
     version="1.0.0",
     author="Al Sharma",
     author_email="",
-    description="Algorithm-free YouTube search in your terminal",
+    description="Algorithm-free YouTube Music search in your terminal",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/kunalnano/yt-search",
+    url="https://github.com/kunalnano/ym-search",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 5 - Production/Stable",
@@ -30,19 +49,15 @@ setup(
     python_requires=">=3.7",
     entry_points={
         "console_scripts": [
-            "yt-search=yt_search.main:main",
-            "yts=yt_search.main:main",
+            "ym-search=ym_search.main:main",
+            "yms=ym_search.main:main",
         ],
     },
-    keywords="youtube search terminal cli algorithm-free",
+    keywords="youtube music search terminal cli algorithm-free",
     project_urls={
-        "Bug Reports": "https://github.com/kunalnano/yt-search/issues",
-        "Source": "https://github.com/kunalnano/yt-search",
+        "Bug Reports": "https://github.com/kunalnano/ym-search/issues",
+        "Source": "https://github.com/kunalnano/ym-search",
     },
-    options={'py2app': {
-        'app': ['yt_search/yt_search_gui.py'],
-        'argv_emulation': True,
-        'packages': ['yt_search'],
-    }},
-    setup_requires=['py2app'],
+    options=get_py2app_options(),
+    setup_requires=get_setup_requires(),
 )

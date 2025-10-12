@@ -30,10 +30,13 @@ def truncate_text(text: str, max_len: int) -> str:
         return text
     return text[:max_len-2] + '..'
 
-def create_playlist_url(video_ids: list[str]) -> str:
+def create_playlist_url(video_ids: list[str], music: bool = False) -> str:
     """Constructs a URL to create a YouTube playlist from a list of video IDs."""
     if not video_ids:
         return ""
 
-    base_url = "https://www.youtube.com/watch_videos?video_ids="
+    if music:
+        base_url = "https://music.youtube.com/watch_videos?video_ids="
+    else:
+        base_url = "https://www.youtube.com/watch_videos?video_ids="
     return base_url + ",".join(video_ids)

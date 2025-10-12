@@ -1,12 +1,12 @@
 #!/bin/bash
 
-# YT-Search Universal Installer
+# YM-Search Universal Installer
 # Detects the best installation method for your system
 
 set -e
 
-REPO_URL="https://github.com/kunalnano/yt-search.git"
-INSTALL_DIR="$HOME/.yt-search"
+REPO_URL="https://github.com/kunalnano/ym-search.git"
+INSTALL_DIR="$HOME/.ym-search"
 BIN_DIR="$HOME/.local/bin"
 
 # Colors
@@ -41,7 +41,7 @@ print_msg() {
 
 # Main installation
 main() {
-    print_msg "🚀 YT-Search Installer" "$BLUE"
+    print_msg "🚀 YM-Search Installer" "$BLUE"
     print_msg "========================" "$BLUE"
     
     OS=$(detect_os)
@@ -71,12 +71,12 @@ main() {
     mkdir -p "$BIN_DIR"
     
     # Create executable wrapper
-    cat > "$BIN_DIR/yt-search" << 'EOF'
+    cat > "$BIN_DIR/ym-search" << 'EOF'
 #!/bin/bash
-python3 -m yt_search.main "$@"
+python3 -m ym_search.main "$@"
 EOF
     
-    chmod +x "$BIN_DIR/yt-search"
+    chmod +x "$BIN_DIR/ym-search"
     
     # Add to PATH if not already there
     if [[ ":$PATH:" != *":$BIN_DIR:"* ]]; then
@@ -92,7 +92,7 @@ EOF
         fi
         
         echo "" >> "$SHELL_RC"
-        echo "# YT-Search" >> "$SHELL_RC"
+        echo "# YM-Search" >> "$SHELL_RC"
         echo "export PATH=\"\$PATH:$BIN_DIR\"" >> "$SHELL_RC"
         echo "export PYTHONPATH=\"\$PYTHONPATH:$INSTALL_DIR\"" >> "$SHELL_RC"
         
@@ -102,26 +102,26 @@ EOF
     
     # Create aliases
     if [ "$OS" == "macos" ] || [ "$OS" == "linux" ]; then
-        cat > "$BIN_DIR/yts" << 'EOF'
+        cat > "$BIN_DIR/yms" << 'EOF'
 #!/bin/bash
-yt-search "$@"
+ym-search "$@"
 EOF
-        chmod +x "$BIN_DIR/yts"
+        chmod +x "$BIN_DIR/yms"
     fi
     
     print_msg "" ""
     print_msg "✅ Installation complete!" "$GREEN"
     print_msg "" ""
-    print_msg "To start using YT-Search:" "$BLUE"
+    print_msg "To start using YM-Search:" "$BLUE"
     print_msg "  1. Reload your shell: source ~/.zshrc (or ~/.bashrc)" "$YELLOW"
-    print_msg "  2. Run: yt-search" "$YELLOW"
+    print_msg "  2. Run: ym-search" "$YELLOW"
     print_msg "" ""
     print_msg "Commands:" "$BLUE"
-    print_msg "  yt-search          - Launch interactive mode" "$NC"
-    print_msg "  yt-search <query>  - Direct search" "$NC"
-    print_msg "  yts <query>        - Short alias" "$NC"
+    print_msg "  ym-search          - Launch interactive mode" "$NC"
+    print_msg "  ym-search <query>  - Direct search" "$NC"
+    print_msg "  yms <query>        - Short alias" "$NC"
     print_msg "" ""
-    print_msg "Enjoy algorithm-free YouTube browsing! 🎉" "$GREEN"
+    print_msg "Enjoy algorithm-free YouTube Music browsing! 🎉" "$GREEN"
 }
 
 # Run main function

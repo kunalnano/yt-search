@@ -3,9 +3,9 @@ requires = ["setuptools>=45", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "yt-search-terminal"
+name = "ym-search-terminal"
 version = "1.0.0"
-description = "Algorithm-free YouTube search in your terminal"
+description = "Algorithm-free YouTube Music search in your terminal"
 readme = "README.md"
 authors = [{name = "Al Sharma"}]
 license = {text = "MIT"}
@@ -24,17 +24,17 @@ classifiers = [
     "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
 ]
 requires-python = ">=3.7"
-keywords = ["youtube", "search", "terminal", "cli", "algorithm-free", "privacy"]
+keywords = ["youtube", "music", "search", "terminal", "cli", "algorithm-free", "privacy"]
 
 [project.urls]
-Homepage = "https://github.com/kunalnano/yt-search"
-Issues = "https://github.com/kunalnano/yt-search/issues"
-Repository = "https://github.com/kunalnano/yt-search"
+Homepage = "https://github.com/kunalnano/ym-search"
+Issues = "https://github.com/kunalnano/ym-search/issues"
+Repository = "https://github.com/kunalnano/ym-search"
 
 [project.scripts]
-yt-search = "yt_search.main:main"
-yts = "yt_search.main:main"
+ym-search = "ym_search.main:main"
+yms = "ym_search.main:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["yt_search*"]
+include = ["ym_search*"]

@@ -1,14 +1,14 @@
 import tkinter as tk
 from tkinter import ttk
-from .search import YouTubeSearcher
+from .search import YouTubeMusicSearcher
 from .utils import create_playlist_url
 import webbrowser
 
-class YouTubeSearchGUI:
+class YouTubeMusicSearchGUI:
     def __init__(self, root):
         self.root = root
-        self.root.title("YT-Search")
-        self.searcher = YouTubeSearcher()
+        self.root.title("YM-Search")
+        self.searcher = YouTubeMusicSearcher()
         self.current_results = []
 
         self.create_widgets()
@@ -57,13 +57,13 @@ class YouTubeSearchGUI:
         self.root.columnconfigure(0, weight=1)
         self.root.rowconfigure(1, weight=1)
 
-        instruction_label = ttk.Label(self.root, text="Double-click a video to open it.", padding="10")
+        instruction_label = ttk.Label(self.root, text="Double-click a track to open it.", padding="10")
         instruction_label.grid(row=2, column=0, sticky="w")
 
         self.playlist_button = ttk.Button(self.root, text="Create Playlist from Results", command=self.create_playlist)
         self.playlist_button.grid(row=2, column=0, sticky="e", padx=10, pady=10)
 
-        self.tree.bind("<Double-1>", self.open_selected_video)
+        self.tree.bind("<Double-1>", self.open_selected_track)
 
     def perform_search(self, event=None):
         query = self.search_entry.get()
@@ -89,14 +89,14 @@ class YouTubeSearchGUI:
                 result.get('duration', 'N/A')
             ))
 
-    def open_selected_video(self, event=None):
+    def open_selected_track(self, event=None):
         selected_item = self.tree.selection()
         if not selected_item:
             return
 
-        video_id = selected_item[0]
-        video_url = f"https://www.youtube.com/watch?v={video_id}"
-        webbrowser.open(video_url)
+        track_id = selected_item[0]
+        track_url = f"https://music.youtube.com/watch?v={track_id}"
+        webbrowser.open(track_url)
 
     def create_playlist(self):
         if not self.current_results:
@@ -110,7 +110,7 @@ class YouTubeSearchGUI:
 
 def main():
     root = tk.Tk()
-    app = YouTubeSearchGUI(root)
+    app = YouTubeMusicSearchGUI(root)
     root.mainloop()
 
 if __name__ == "__main__":
