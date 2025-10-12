@@ -3,6 +3,8 @@ Utility functions and constants
 """
 
 import os
+import sys
+import shutil
 
 class Colors:
     """ANSI color codes for terminal output"""
@@ -16,11 +18,20 @@ class Colors:
     M = '\033[38;5;46m' # Matrix green
     U = '\033[4m'      # Underline
 
-def get_terminal_width() -> int:
-    """Get terminal width for proper table formatting"""
+# Enable ANSI colors on Windows 10+
+if sys.platform == "win32":
     try:
-        rows, columns = os.popen('stty size', 'r').read().split()
-        return int(columns)
+        import ctypes
+        kernel32 = ctypes.windll.kernel32
+        kernel32.SetConsoleMode(kernel32.GetStdHandle(-11), 7)
+    except:
+        pass
+
+def get_terminal_width() -> int:
+    """Get terminal width for proper table formatting (cross-platform)"""
+    try:
+        terminal_size = shutil.get_terminal_size(fallback=(120, 24))
+        return terminal_size.columns
     except:
         return 120  # Default width
 
