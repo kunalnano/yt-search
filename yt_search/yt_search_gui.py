@@ -76,7 +76,7 @@ class YouTubeSearchGUI:
             if result.get('channel_verified'):
                 channel += ' ✓'
 
-            self.tree.insert("", "end", values=(
+            self.tree.insert("", "end", iid=result['id'], values=(
                 i,
                 result.get('title', 'N/A'),
                 channel,
@@ -90,16 +90,9 @@ class YouTubeSearchGUI:
         if not selected_item:
             return
 
-        item_values = self.tree.item(selected_item, 'values')
-        if not item_values:
-            return
-
-        # The first value is the index (as a string)
-        selected_index = int(item_values[0]) - 1
-
-        if 0 <= selected_index < len(self.current_results):
-            video_url = self.current_results[selected_index]['url']
-            webbrowser.open(video_url)
+        video_id = selected_item[0]
+        video_url = f"https://www.youtube.com/watch?v={video_id}"
+        webbrowser.open(video_url)
 
 def main():
     root = tk.Tk()
