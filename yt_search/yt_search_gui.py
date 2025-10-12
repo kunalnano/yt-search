@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 from .search import YouTubeSearcher
+from .utils import create_playlist_url
 import webbrowser
 
 class YouTubeSearchGUI:
@@ -59,6 +60,9 @@ class YouTubeSearchGUI:
         instruction_label = ttk.Label(self.root, text="Double-click a video to open it.", padding="10")
         instruction_label.grid(row=2, column=0, sticky="w")
 
+        self.playlist_button = ttk.Button(self.root, text="Create Playlist from Results", command=self.create_playlist)
+        self.playlist_button.grid(row=2, column=0, sticky="e", padx=10, pady=10)
+
         self.tree.bind("<Double-1>", self.open_selected_video)
 
     def perform_search(self, event=None):
@@ -93,6 +97,16 @@ class YouTubeSearchGUI:
         video_id = selected_item[0]
         video_url = f"https://www.youtube.com/watch?v={video_id}"
         webbrowser.open(video_url)
+
+    def create_playlist(self):
+        if not self.current_results:
+            return
+
+        video_ids = [result['id'] for result in self.current_results]
+        playlist_url = create_playlist_url(video_ids)
+
+        if playlist_url:
+            webbrowser.open(playlist_url)
 
 def main():
     root = tk.Tk()

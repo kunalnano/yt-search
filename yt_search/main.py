@@ -7,7 +7,7 @@ import sys
 import argparse
 from .search import YouTubeSearcher
 from .display import Display
-from .utils import Colors as C
+from .utils import Colors as C, create_playlist_url
 
 def main():
     """Main entry point"""
@@ -60,6 +60,7 @@ def interactive_mode():
     print(f"  {C.C}open <number>{C.X} - Open video in browser")
     print(f"  {C.C}url <number>{C.X} - Copy video URL")
     print(f"  {C.C}info <number>{C.X} - Show video details")
+    print(f"  {C.C}playlist <numbers>{C.X} - Create a playlist from the specified videos (e.g., 1,3,5-8)")
     print(f"  {C.C}quit{C.X} - Exit\n")
     
     current_results = []
@@ -113,6 +114,28 @@ def interactive_mode():
                         print(f"{C.R}Invalid video number{C.X}")
                 except (ValueError, IndexError):
                     print(f"{C.R}Invalid number{C.X}")
+
+            elif command == 'playlist' and len(parts) > 1:
+                try:
+                    video_indices = []
+                    for part in parts[1].split(','):
+                        if '-' in part:
+                            start, end = map(int, part.split('-'))
+                            video_indices.extend(range(start - 1, end))
+                        else:
+                            video_indices.append(int(part) - 1)
+
+                    video_ids = [current_results[i]['id'] for i in video_indices if 0 <= i < len(current_results)]
+
+                    if video_ids:
+                        playlist_url = create_playlist_url(video_ids)
+                        print(f"\n{C.G}[OPENING PLAYLIST]{C.X} {playlist_url}")
+                        display.open_video({'full_url': playlist_url})
+                    else:
+                        print(f"{C.R}No valid videos selected for the playlist.{C.X}")
+
+                except (ValueError, IndexError):
+                    print(f"{C.R}Invalid input for playlist. Please use numbers and ranges (e.g., 1,3,5-8).{C.X}")
             
             elif command == 'help':
                 display.show_help()
